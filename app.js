@@ -1,4 +1,4 @@
-// app.js — Core chess rules, Firebase sync, drift-free clocks & polished UI
+// app.js — Core chess rules, Firebase sync, drift-free clocks & classic UI
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
 import { Chessground } from "https://cdn.jsdelivr.net/npm/chessground@9.2.1/+esm";
 import {
@@ -17,6 +17,9 @@ import { db, isFirebaseConfigured } from "./firebase-config.js";
 const START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const GAME_PATH = "games/main";
 const HISTORY_PATH = "games/history";
+
+const VALID_THEMES = ["wood", "matcha", "rosewood", "porcelain"];
+const VALID_TCS = ["0|0", "180|2", "300|0", "600|0", "600|5", "900|10"];
 
 const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9 };
 const START_COUNTS = { p: 8, n: 2, b: 2, r: 2, q: 1 };
@@ -81,7 +84,6 @@ const dom = {
   newGameBtn: document.getElementById("new-game-btn"),
   copyPgnBtn: document.getElementById("copy-pgn-btn"),
 
-  // Modals & Toasts
   newGameModal: document.getElementById("new-game-modal"),
   ngWarning: document.getElementById("ng-warning"),
   tcPresetBtns: document.querySelectorAll(".preset-btn"),
@@ -104,7 +106,9 @@ const dom = {
 let audioCtx = null;
 let soundEnabled = localStorage.getItem("chess_sound") !== "off";
 let pendingConfirmAction = null;
-let selectedTimeControl = localStorage.getItem("chess_tc") || "600|0";
+
+const savedTc = localStorage.getItem("chess_tc");
+let selectedTimeControl = VALID_TCS.includes(savedTc) ? savedTc : "600|0";
 
 function showToast(message) {
   const el = document.createElement("div");
@@ -137,14 +141,6 @@ function closeAllModals() {
   }
 }
 
-function isAnyModalOpen() {
-  return (
-    !dom.newGameModal.classList.contains("hidden") ||
-    !dom.confirmModal.classList.contains("hidden") ||
-    !dom.promoModal.classList.contains("hidden")
-  );
-}
-
 function playSound(type) {
   if (!soundEnabled) return;
   try {
@@ -160,8 +156,8 @@ function playSound(type) {
     if (type === "move") {
       // Soft wooden tap
       osc.type = "triangle";
-      osc.frequency.setValueAtTime(200, now);
-      osc.frequency.exponentialRampToValueAtTime(95, now + 0.055);
+      osc.frequency.setValueAtTime(195, now);
+      osc.frequency.exponentialRampToValueAtTime(92, now + 0.055);
       gain.gain.setValueAtTime(0.12, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
       osc.start(now);
@@ -169,8 +165,8 @@ function playSound(type) {
     } else if (type === "capture") {
       // Crisp lower thud
       osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(165, now);
-      osc.frequency.exponentialRampToValueAtTime(68, now + 0.085);
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.exponentialRampToValueAtTime(66, now + 0.085);
       gain.gain.setValueAtTime(0.13, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
       osc.start(now);
@@ -193,7 +189,7 @@ function playSound(type) {
       osc.stop(now + 0.3);
     }
   } catch {
-    // Ignore autoplay restrictions before first interaction
+    // Ignore autoplay blocks until user interacts
   }
 }
 
@@ -208,7 +204,7 @@ let orientation = mySeat === "black" ? "black" : "white";
 
 let gameState = createDefaultGameState(600, 0);
 let presenceState = { white: false, black: false };
-let plySnapshots = [START_FEN]; // FEN at each ply (ready for Phase 2 Stockfish review)
+let plySnapshots = [START_FEN]; // FEN at each ply (foundation for Phase 2 Stockfish review)
 let viewPly = null;
 let pendingPromotion = null;
 let lastGameId = gameState.gameId;
@@ -344,7 +340,6 @@ function handleBoardMove(from, to) {
   const isPromo = candidateMoves.some((m) => m.to === to && m.promotion);
   if (isPromo) {
     pendingPromotion = { from, to };
-    // Match promotion modal icons to the promoting player's color
     const colorClass = chess.turn() === "w" ? "white" : "black";
     dom.promoPieces.forEach((el) => {
       el.classList.remove("white", "black");
@@ -500,7 +495,7 @@ function renderStatus(turnColor) {
     }
 
     if (mySeat === "both") {
-      dom.subStatus.textContent = "Sandbox mode — you can move both sides.";
+      dom.subStatus.textContent = "Sandbox mode — move both sides freely.";
     } else if (gameState.pendingRequest && gameState.pendingRequest.by === mySeat) {
       dom.subStatus.textContent =
         gameState.pendingRequest.type === "takeback"
@@ -530,7 +525,7 @@ function renderMoveList() {
     dom.moveList.innerHTML = `
       <div class="empty-moves">
         Make the opening move to begin.<br />
-        <span>Use ← → keys anytime to step through moves.</span>
+        <span>Tap any move here to revisit an earlier turn.</span>
       </div>`;
     return;
   }
@@ -647,7 +642,8 @@ function renderClocks() {
   const topColor = orientation === "white" ? "black" : "white";
   const topMs = topColor === "white" ? whiteMs : blackMs;
   const botMs = topColor === "white" ? blackMs : whiteMs;
-  const isRunning = gameState.status === "active" && gameState.clocks.enabled && gameState.clocks.lastMoveAt !== null;
+  const isRunning =
+    gameState.status === "active" && gameState.clocks.enabled && gameState.clocks.lastMoveAt !== null;
 
   dom.topClock.textContent = formatClock(topMs);
   dom.bottomClock.textContent = formatClock(botMs);
@@ -794,7 +790,7 @@ function connectSync() {
 }
 
 // ============================================================================
-// 8. UI CONTROLS, MODALS & SHORTCUTS
+// 8. UI CONTROLS & MODALS (No Keyboard Shortcuts)
 // ============================================================================
 function updateSeatUI() {
   dom.seatBtns.forEach((btn) => {
@@ -830,8 +826,9 @@ dom.seatBtns.forEach((btn) => {
   });
 });
 
-// Board theme
-const savedTheme = localStorage.getItem("chess_theme") || "walnut";
+// Board theme (with fallback if an old theme name is stored)
+const rawTheme = localStorage.getItem("chess_theme");
+const savedTheme = VALID_THEMES.includes(rawTheme) ? rawTheme : "wood";
 document.body.dataset.theme = savedTheme;
 dom.themeSelect.value = savedTheme;
 dom.themeSelect.addEventListener("change", (e) => {
@@ -957,7 +954,7 @@ dom.declineReqBtn.addEventListener("click", () => {
   showToast("Request declined");
 });
 
-// Resign (via custom confirm modal)
+// Resign
 dom.resignBtn.addEventListener("click", () => {
   if (gameState.status !== "active") return;
   const loser = mySeat === "both" ? (chess.turn() === "w" ? "white" : "black") : mySeat;
@@ -982,7 +979,7 @@ dom.resignBtn.addEventListener("click", () => {
   });
 });
 
-// New Game & Rematch modal controls
+// New Game & Rematch modals
 dom.newGameBtn.addEventListener("click", openNewGameModal);
 dom.quickRematchBtn.addEventListener("click", openNewGameModal);
 
@@ -1014,7 +1011,7 @@ dom.cfOk.addEventListener("click", () => {
   if (action) action();
 });
 
-// Close modals when clicking the dark backdrop
+// Close modals when clicking backdrop
 [dom.newGameModal, dom.confirmModal].forEach((backdrop) => {
   backdrop.addEventListener("click", (e) => {
     if (e.target === backdrop) closeAllModals();
@@ -1030,21 +1027,6 @@ dom.copyPgnBtn.addEventListener("click", async () => {
   } catch {
     showToast("Could not access clipboard");
   }
-});
-
-// Keyboard shortcuts
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    closeAllModals();
-    return;
-  }
-  if (isAnyModalOpen()) return;
-
-  if (e.key === "ArrowLeft") dom.navPrev.click();
-  else if (e.key === "ArrowRight") dom.navNext.click();
-  else if (e.key === "Home") dom.navStart.click();
-  else if (e.key === "End") dom.navLive.click();
-  else if (e.key.toLowerCase() === "f") dom.flipBtn.click();
 });
 
 // ============================================================================
