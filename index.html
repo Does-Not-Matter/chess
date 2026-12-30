@@ -5,59 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chess for Two</title>
 
-  <!-- Clean, eye-friendly typography (gracefully falls back to system fonts offline) -->
+  <!-- Classic & cute typography: Dancing Script (title), Nunito (UI), Lora (clocks & notation) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:wght@500;600;700&family=Nunito:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Chessground base layout & standard Lichess SVG pieces -->
+  <!-- Chessground base layout & classic cburnett SVG pieces -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9.2.1/assets/chessground.base.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9.2.1/assets/chessground.cburnett.css" />
 
   <!-- Custom styles & board themes -->
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body data-theme="walnut">
+<body data-theme="wood">
   <div class="app-shell">
     <!-- Top Header -->
     <header class="top-bar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 20h14" />
-            <path d="M6 17h12l-1-3H7l-1 3Z" />
-            <path d="M8 14c.5-3 2.5-4.5 2.5-7 0-1.8-1-3-2.5-3 1.5-1 4.5-1.2 6.5.5 1.8 1.5 2 4 1 6.5-.6 1.4-1 2.2-1 3" />
+            <path d="M6.5 17h11l-1-3h-9l-1 3Z" />
+            <path d="M8.5 14c.5-2.8 2.3-4.3 2.3-6.7 0-1.7-1-2.8-2.3-2.8 1.5-1 4.4-1.2 6.3.4 1.7 1.4 1.9 3.8 1 6.2-.5 1.3-.9 2-.9 2.9" />
           </svg>
         </div>
-        <div class="brand-text">
-          <h1>Chess for Two</h1>
-          <span id="mode-badge" class="mode-pill">Connecting…</span>
-        </div>
+        <h1 class="site-title">Chess for Two</h1>
+        <span id="mode-badge" class="mode-pill">Connecting…</span>
       </div>
 
       <div class="header-controls">
         <!-- Segmented Seat Selector -->
         <div class="seat-picker" role="group" aria-label="Select your side">
           <button class="seat-btn" data-seat="white">
-            <span class="stone stone-white" aria-hidden="true"></span>White
+            <span class="stone stone-white" aria-hidden="true"></span>
+            <span>White</span>
           </button>
           <button class="seat-btn" data-seat="black">
-            <span class="stone stone-black" aria-hidden="true"></span>Black
+            <span class="stone stone-black" aria-hidden="true"></span>
+            <span>Black</span>
           </button>
           <button class="seat-btn" data-seat="both" title="Move both sides locally">
-            Sandbox
+            <span>Sandbox</span>
           </button>
         </div>
 
-        <!-- Board Theme Picker -->
-        <div class="select-wrap">
-          <select id="theme-select" class="select-input" aria-label="Board theme">
-            <option value="walnut">Walnut</option>
-            <option value="sage">Sage</option>
-            <option value="nordic">Nordic</option>
-            <option value="dusk">Dusk</option>
-          </select>
-        </div>
+        <!-- Board Theme Selector -->
+        <select id="theme-select" class="select-input" aria-label="Board theme">
+          <option value="wood">Classic Wood</option>
+          <option value="matcha">Matcha</option>
+          <option value="rosewood">Rosewood</option>
+          <option value="porcelain">Porcelain</option>
+        </select>
 
         <!-- Sound Toggle -->
         <button id="sound-toggle" class="icon-btn" title="Toggle sound" aria-label="Toggle sound">
@@ -97,12 +95,12 @@
           <div class="clock" id="top-clock">--:--</div>
         </div>
 
-        <!-- Soft-Bezel Chessboard Container -->
+        <!-- Classic Framed Chessboard -->
         <div class="board-bezel">
           <div class="board-frame">
             <div id="board"></div>
 
-            <!-- Pawn Promotion Overlay (Uses real cburnett SVG pieces) -->
+            <!-- Pawn Promotion Overlay -->
             <div id="promo-modal" class="board-overlay hidden" role="dialog" aria-label="Choose promotion piece">
               <div class="overlay-card">
                 <p class="overlay-title">Promote Pawn</p>
@@ -149,9 +147,9 @@
         </div>
       </section>
 
-      <!-- Right Column: Status, Requests, Move History & Controls -->
+      <!-- Right Column: Status, Requests, Move History & Aligned Controls -->
       <aside class="side-panel">
-        <!-- Status Card -->
+        <!-- Live Match Status Card -->
         <div class="card status-card">
           <div class="status-top">
             <span id="turn-pill" class="turn-pill">White to Move</span>
@@ -170,30 +168,30 @@
           </div>
         </div>
 
-        <!-- History Inspection Banner -->
-        <div id="history-notice" class="banner banner-amber hidden">
-          <span id="history-label">Viewing move 0</span>
-          <button id="back-live-btn" class="btn-amber btn-sm">Back to Live</button>
+        <!-- Historical View Notice -->
+        <div id="history-notice" class="banner banner-honey hidden">
+          <span id="history-label">Inspecting move 0</span>
+          <button id="back-live-btn" class="btn-honey btn-sm">Back to Live</button>
         </div>
 
         <!-- Move History Card -->
         <div class="card moves-card">
           <div class="moves-header">
             <div class="moves-title">
-              <span>Moves</span>
+              <span>Move History</span>
               <span id="move-count-badge" class="count-badge">0</span>
             </div>
             <div class="nav-buttons">
-              <button id="nav-start" class="icon-btn-sm" title="Start (Home)" aria-label="First move">
+              <button id="nav-start" class="icon-btn-sm" title="Start of game" aria-label="First move">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
               </button>
-              <button id="nav-prev" class="icon-btn-sm" title="Previous (Left Arrow)" aria-label="Previous move">
+              <button id="nav-prev" class="icon-btn-sm" title="Previous move" aria-label="Previous move">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
               </button>
-              <button id="nav-next" class="icon-btn-sm" title="Next (Right Arrow)" aria-label="Next move">
+              <button id="nav-next" class="icon-btn-sm" title="Next move" aria-label="Next move">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
-              <button id="nav-live" class="icon-btn-sm" title="Latest (End)" aria-label="Latest move">
+              <button id="nav-live" class="icon-btn-sm" title="Latest position" aria-label="Latest move">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
               </button>
             </div>
@@ -202,17 +200,17 @@
           <div id="move-list" class="move-list">
             <div class="empty-moves">
               Make the opening move to begin.<br />
-              <span>Use ← → keys anytime to step through moves.</span>
+              <span>Tap any move here to revisit an earlier turn.</span>
             </div>
           </div>
         </div>
 
-        <!-- Match Controls Card -->
+        <!-- Match Controls Card (Strictly Aligned 2-Column Grid) -->
         <div class="card actions-card">
           <div class="action-grid">
-            <button id="flip-btn" class="btn-secondary" title="Flip board (F)">
+            <button id="flip-btn" class="btn-secondary">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4m0 0L3 8m4-4 4 4"/><path d="M17 8v12m0 0 4-4m-4 4-4-4"/></svg>
-              <span>Flip</span>
+              <span>Flip Board</span>
             </button>
             <button id="takeback-btn" class="btn-secondary">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
@@ -228,12 +226,14 @@
             </button>
           </div>
 
+          <div class="actions-divider"></div>
+
           <div class="bottom-actions">
             <button id="new-game-btn" class="btn-primary">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               <span>New Game</span>
             </button>
-            <button id="copy-pgn-btn" class="btn-ghost" title="Copy PGN notation">
+            <button id="copy-pgn-btn" class="btn-ghost">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span>Copy PGN</span>
             </button>
@@ -243,21 +243,25 @@
     </main>
   </div>
 
-  <!-- New Game Modal (Declutters sidebar & offers clear time presets) -->
+  <!-- New Game Modal (Balanced 3x2 Time Control Grid) -->
   <div id="new-game-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ng-title">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 id="ng-title">Start New Game</h2>
+        <h2 id="ng-title">Start a New Game</h2>
         <button id="ng-close" class="icon-btn-sm" aria-label="Close">✕</button>
       </div>
       <p id="ng-warning" class="modal-warning hidden">
         A match is currently in progress. Starting a new game will reset the board for both players.
       </p>
-      <div class="preset-label">Choose Time Control</div>
+      <div class="preset-label">Time Control</div>
       <div class="preset-grid" id="tc-presets">
         <button class="preset-btn" data-tc="0|0">
           <strong>Untimed</strong>
           <span>Casual</span>
+        </button>
+        <button class="preset-btn" data-tc="180|2">
+          <strong>3 + 2</strong>
+          <span>Blitz</span>
         </button>
         <button class="preset-btn" data-tc="300|0">
           <strong>5 + 0</strong>
@@ -283,7 +287,7 @@
     </div>
   </div>
 
-  <!-- Reusable Confirmation Modal (Replaces jarring browser confirm()) -->
+  <!-- Confirmation Modal -->
   <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cf-title">
     <div class="modal-card modal-card-sm">
       <h2 id="cf-title">Confirm Action</h2>
