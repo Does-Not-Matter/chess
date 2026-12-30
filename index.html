@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess for Two</title>
+
+  <!-- Chessground base layout & standard Lichess SVG pieces -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9.2.1/assets/chessground.base.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9.2.1/assets/chessground.cburnett.css" />
+
+  <!-- Custom styles & board themes -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-theme="wood">
+  <div class="app-shell">
+    <!-- Top Header: Title, Seat Picker, Theme & Connection Mode -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">♞</span>
+        <h1>Chess for Two</h1>
+        <span id="mode-badge" class="badge">Connecting...</span>
+      </div>
+
+      <div class="header-controls">
+        <!-- Player Seat Selector -->
+        <div class="seat-picker" role="group" aria-label="Select your side">
+          <button class="seat-btn" data-seat="white">Play White</button>
+          <button class="seat-btn" data-seat="black">Play Black</button>
+          <button class="seat-btn" data-seat="both" title="Move both sides locally">Sandbox</button>
+        </div>
+
+        <!-- Board Color Theme -->
+        <select id="theme-select" class="select-input" aria-label="Board theme">
+          <option value="wood">Wood</option>
+          <option value="green">Forest</option>
+          <option value="slate">Slate</option>
+        </select>
+
+        <!-- Sound Toggle -->
+        <button id="sound-toggle" class="icon-btn" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="workspace">
+      <!-- Left Column: Player Bars + Chessboard -->
+      <section class="board-column">
+        <!-- Top Player Bar (Opponent by default) -->
+        <div class="player-bar" id="top-player-bar">
+          <div class="player-meta">
+            <span class="presence-dot" id="top-dot"></span>
+            <span class="player-name" id="top-name">Black</span>
+            <span class="captured-list" id="top-captured"></span>
+            <span class="material-diff" id="top-diff"></span>
+          </div>
+          <div class="clock" id="top-clock">--:--</div>
+        </div>
+
+        <!-- Interactive Chessground Container -->
+        <div class="board-frame">
+          <div id="board"></div>
+
+          <!-- Pawn Promotion Overlay (Hidden until needed) -->
+          <div id="promo-modal" class="promo-modal hidden" role="dialog" aria-label="Choose promotion piece">
+            <div class="promo-card">
+              <p>Promote pawn to:</p>
+              <div class="promo-options">
+                <button class="promo-btn" data-piece="q">♕<span>Queen</span></button>
+                <button class="promo-btn" data-piece="r">♖<span>Rook</span></button>
+                <button class="promo-btn" data-piece="b">♗<span>Bishop</span></button>
+                <button class="promo-btn" data-piece="n">♘<span>Knight</span></button>
+              </div>
+              <button id="promo-cancel" class="btn-subtle">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Player Bar (Your side by default) -->
+        <div class="player-bar" id="bottom-player-bar">
+          <div class="player-meta">
+            <span class="presence-dot" id="bottom-dot"></span>
+            <span class="player-name" id="bottom-name">White</span>
+            <span class="captured-list" id="bottom-captured"></span>
+            <span class="material-diff" id="bottom-diff"></span>
+          </div>
+          <div class="clock" id="bottom-clock">--:--</div>
+        </div>
+      </section>
+
+      <!-- Right Column: Status, Requests, Move History & Controls -->
+      <aside class="side-panel">
+        <!-- Live Game Status Banner -->
+        <div class="status-card">
+          <div id="status-text" class="status-text">White to move</div>
+          <div id="sub-status" class="sub-status">Select a seat above to lock your side.</div>
+        </div>
+
+        <!-- Incoming Takeback / Draw Request Banner -->
+        <div id="request-banner" class="request-banner hidden">
+          <span id="request-text"></span>
+          <div class="request-actions">
+            <button id="accept-req-btn" class="btn-primary btn-sm">Accept</button>
+            <button id="decline-req-btn" class="btn-danger btn-sm">Decline</button>
+          </div>
+        </div>
+
+        <!-- Historical View Notice (Shown when stepping back through moves) -->
+        <div id="history-notice" class="history-notice hidden">
+          <span id="history-label">Viewing move 0</span>
+          <button id="back-live-btn" class="btn-primary btn-sm">Back to Live</button>
+        </div>
+
+        <!-- Scrollable Algebraic Move List -->
+        <div class="moves-card">
+          <div class="moves-header">
+            <span>Move History</span>
+            <div class="nav-buttons">
+              <button id="nav-start" class="icon-btn" title="Start">⏮</button>
+              <button id="nav-prev" class="icon-btn" title="Previous move">◀</button>
+              <button id="nav-next" class="icon-btn" title="Next move">▶</button>
+              <button id="nav-live" class="icon-btn" title="Latest position">⏭</button>
+            </div>
+          </div>
+          <div id="move-list" class="move-list">
+            <div class="empty-moves">No moves yet.</div>
+          </div>
+        </div>
+
+        <!-- Match Actions -->
+        <div class="actions-card">
+          <div class="action-grid">
+            <button id="flip-btn" class="btn-secondary">Flip Board</button>
+            <button id="takeback-btn" class="btn-secondary">Takeback</button>
+            <button id="draw-btn" class="btn-secondary">Offer Draw</button>
+            <button id="resign-btn" class="btn-danger-outline">Resign</button>
+          </div>
+
+          <div class="new-game-row">
+            <select id="time-control" class="select-input" aria-label="Time control">
+              <option value="0|0">Untimed</option>
+              <option value="300|0">5 + 0 (Blitz)</option>
+              <option value="600|0" selected>10 + 0 (Rapid)</option>
+              <option value="600|5">10 + 5 (Rapid)</option>
+              <option value="900|10">15 + 10 (Classical)</option>
+            </select>
+            <button id="new-game-btn" class="btn-primary">New Game</button>
+          </div>
+
+          <button id="copy-pgn-btn" class="btn-subtle full-width">Copy PGN</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Main application module -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
