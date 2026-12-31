@@ -26,10 +26,7 @@ const VALID_TCS = ["0|0", "180|2", "300|0", "600|0", "600|5", "900|10"];
 
 const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9 };
 const START_COUNTS = { p: 8, n: 2, b: 2, r: 2, q: 1 };
-const PIECE_GLYPHS = {
-  w: { q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" },
-  b: { q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" }
-};
+const PIECE_NAMES = { q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" };
 
 const dom = {
   modeBadge: document.getElementById("mode-badge"),
@@ -323,13 +320,13 @@ function computeMaterial(engine) {
   for (const type of order) {
     const missingBlack = Math.max(0, START_COUNTS[type] - onBoard.b[type]);
     const missingWhite = Math.max(0, START_COUNTS[type] - onBoard.w[type]);
-    for (let i = 0; i < missingBlack; i++) capturedByWhite.push(PIECE_GLYPHS.b[type]);
-    for (let i = 0; i < missingWhite; i++) capturedByBlack.push(PIECE_GLYPHS.w[type]);
+    for (let i = 0; i < missingBlack; i++) capturedByWhite.push(PIECE_NAMES[type]);
+    for (let i = 0; i < missingWhite; i++) capturedByBlack.push(PIECE_NAMES[type]);
   }
 
   return {
-    capturedByWhite: capturedByWhite.join(""),
-    capturedByBlack: capturedByBlack.join(""),
+    capturedByWhite,
+    capturedByBlack,
     diff: whitePts - blackPts
   };
 }
@@ -474,6 +471,17 @@ function formatPlayerLabel(color) {
   return mySeat === color ? `You (${cap})` : `Opponent (${cap})`;
 }
 
+function renderCapturedRow(container, pieceNames, pieceColor) {
+  container.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  for (const role of pieceNames) {
+    const el = document.createElement("span");
+    el.className = `mini-piece ${pieceColor} ${role}`;
+    frag.appendChild(el);
+  }
+  container.appendChild(frag);
+}
+
 function renderPlayerBars(turnColor) {
   const topColor = orientation === "white" ? "black" : "white";
   const bottomColor = orientation === "white" ? "white" : "black";
@@ -493,14 +501,14 @@ function renderPlayerBars(turnColor) {
 
   const getSideMat = (color) =>
     color === "white"
-      ? { captured: mat.capturedByWhite, diff: mat.diff > 0 ? `+${mat.diff}` : "" }
-      : { captured: mat.capturedByBlack, diff: mat.diff < 0 ? `+${Math.abs(mat.diff)}` : "" };
+      ? { captured: mat.capturedByWhite, capturedColor: "black", diff: mat.diff > 0 ? `+${mat.diff}` : "" }
+      : { captured: mat.capturedByBlack, capturedColor: "white", diff: mat.diff < 0 ? `+${Math.abs(mat.diff)}` : "" };
 
   const topM = getSideMat(topColor);
   const botM = getSideMat(bottomColor);
-  dom.topCaptured.textContent = topM.captured;
+  renderCapturedRow(dom.topCaptured, topM.captured, topM.capturedColor);
   dom.topDiff.textContent = topM.diff;
-  dom.bottomCaptured.textContent = botM.captured;
+  renderCapturedRow(dom.bottomCaptured, botM.captured, botM.capturedColor);
   dom.bottomDiff.textContent = botM.diff;
 }
 
