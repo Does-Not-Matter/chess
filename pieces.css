@@ -1,4 +1,4 @@
-/* pieces.css (v5) — Classic Illustrator-Drawn Open-Source Staunton SVG Sets */
+/* pieces.css (v6) — Classic Illustrator-Drawn Open-Source Staunton SVG Sets */
 
 .cg-wrap piece,
 .mini-piece {
@@ -53,31 +53,3 @@ body[data-pieces="staunty"] .cg-wrap piece.black.knight, body[data-pieces="staun
 body[data-pieces="staunty"] .cg-wrap piece.black.bishop, body[data-pieces="staunty"] .mini-piece.black.bishop { background-image: url("https://lichess1.org/assets/piece/staunty/bB.svg"); }
 body[data-pieces="staunty"] .cg-wrap piece.black.queen,  body[data-pieces="staunty"] .mini-piece.black.queen  { background-image: url("https://lichess1.org/assets/piece/staunty/bQ.svg"); }
 body[data-pieces="staunty"] .cg-wrap piece.black.king,   body[data-pieces="staunty"] .mini-piece.black.king   { background-image: url("https://lichess1.org/assets/piece/staunty/bK.svg"); }
-
-/* ==================== 4. MERIDA (Timeless Classic Book Standard) ==================== */
-body[data-pieces="merida"] .cg-wrap piece.white.pawn,   body[data-pieces="merida"] .mini-piece.white.pawn   { background-image: url("https://lichess1.org/assets/piece/merida/wP.svg"); }
-body[data-pieces="merida"] .cg-wrap piece.white.rook,   body[data-pieces="merida"] .mini-piece.white.rook   { background-image: url("https://lichess1.org/assets/piece/merida/wR.svg"); }
-body[data-pieces="merida"] .cg-wrap piece.white.knight, body[data-pieces="merida"] .mini-piece.white.knight { background-image: url("https://lichess1.org/assets/piece/merida/wN.svg"); }
-body[data-pieces="merida"] .cg-wrap piece.white.bishop, body[data-pieces="merida"] .mini-piece.white.bishop { background-image: url("https://lichess1.org/assets/piece/merida/wB.svg"); }
-body[data-pieces="merida"] .cg-wrap piece.white.queen,  body[data-pieces="merida"] .mini-piece.white.queen  { background-image: url("https://lichess1.org/assets/piece/merida/wQ.svg"); }
-body[data-pieces="merida"] .cg-wrap piece.white.king,   body[data-pieces="merida"] .mini-piece.white.king   { background-image: url("https://lichess1.org/assets/piece/merida/wK.svg"); }
-body[data-pieces="merida"] .cg-wrap piece.black.pawn,   body[data-pieces="merida"] .mini-piece.black.pawn   { background-image: url("https://lichess1.org/assets/piece/merida/bP.svg"); }
-body[data-pieces="merida"] .cg-wrap piece.black.rook,   body[data-pieces="merida"] .mini-piece.black.rook   { background-image: url("https://lichess1.org/assets/piece/merida/bR.svg"); }
-body[data-pieces="merida"] .cg-wrap piece.black.knight, body[data-pieces="merida"] .mini-piece.black.knight { background-image: url("https://lichess1.org/assets/piece/merida/bN.svg"); }
-body[data-pieces="merida"] .cg-wrap piece.black.bishop, body[data-pieces="merida"] .mini-piece.black.bishop { background-image: url("https://lichess1.org/assets/piece/merida/bB.svg"); }
-body[data-pieces="merida"] .cg-wrap piece.black.queen,  body[data-pieces="merida"] .mini-piece.black.queen  { background-image: url("https://lichess1.org/assets/piece/merida/bQ.svg"); }
-body[data-pieces="merida"] .cg-wrap piece.black.king,   body[data-pieces="merida"] .mini-piece.black.king   { background-image: url("https://lichess1.org/assets/piece/merida/bK.svg"); }
-
-/* ==================== 5. CALIFORNIA (Clean Stately Tournament) ==================== */
-body[data-pieces="california"] .cg-wrap piece.white.pawn,   body[data-pieces="california"] .mini-piece.white.pawn   { background-image: url("https://lichess1.org/assets/piece/california/wP.svg"); }
-body[data-pieces="california"] .cg-wrap piece.white.rook,   body[data-pieces="california"] .mini-piece.white.rook   { background-image: url("https://lichess1.org/assets/piece/california/wR.svg"); }
-body[data-pieces="california"] .cg-wrap piece.white.knight, body[data-pieces="california"] .mini-piece.white.knight { background-image: url("https://lichess1.org/assets/piece/california/wN.svg"); }
-body[data-pieces="california"] .cg-wrap piece.white.bishop, body[data-pieces="california"] .mini-piece.white.bishop { background-image: url("https://lichess1.org/assets/piece/california/wB.svg"); }
-body[data-pieces="california"] .cg-wrap piece.white.queen,  body[data-pieces="california"] .mini-piece.white.queen  { background-image: url("https://lichess1.org/assets/piece/california/wQ.svg"); }
-body[data-pieces="california"] .cg-wrap piece.white.king,   body[data-pieces="california"] .mini-piece.white.king   { background-image: url("https://lichess1.org/assets/piece/california/wK.svg"); }
-body[data-pieces="california"] .cg-wrap piece.black.pawn,   body[data-pieces="california"] .mini-piece.black.pawn   { background-image: url("https://lichess1.org/assets/piece/california/bP.svg"); }
-body[data-pieces="california"] .cg-wrap piece.black.rook,   body[data-pieces="california"] .mini-piece.black.rook   { background-image: url("https://lichess1.org/assets/piece/california/bR.svg"); }
-body[data-pieces="california"] .cg-wrap piece.black.knight, body[data-pieces="california"] .mini-piece.black.knight { background-image: url("https://lichess1.org/assets/piece/california/bN.svg"); }
-body[data-pieces="california"] .cg-wrap piece.black.bishop, body[data-pieces="california"] .mini-piece.black.bishop { background-image: url("https://lichess1.org/assets/piece/california/bB.svg"); }
-body[data-pieces="california"] .cg-wrap piece.black.queen,  body[data-pieces="california"] .mini-piece.black.queen  { background-image: url("https://lichess1.org/assets/piece/california/bQ.svg"); }
-body[data-pieces="california"] .cg-wrap piece.black.king,   body[data-pieces="california"] .mini-piece.black.king   { background-image: url("https://lichess1.org/assets/piece/california/bK.svg"); }
