@@ -1,0 +1,77 @@
+/* pieces.css — Warm Antique Ivory & Carved Espresso Classic-Cute Staunton Set */
+
+.cg-wrap piece,
+.mini-piece {
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Soft tactile lift on the board & promotion picker */
+.cg-wrap piece {
+  filter: drop-shadow(0 2px 2px rgba(45, 30, 18, 0.22));
+}
+
+/* ================= WHITE PIECES (Warm Antique Ivory + Walnut Ink) ================= */
+
+.cg-wrap piece.white.pawn,
+.mini-piece.white.pawn {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><g stroke='%23423127' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='M12 39.2 C12 36.8 14.8 35.3 22.5 35.3 C30.2 35.3 33 36.8 33 39.2 C33 40.1 32.2 40.7 31.2 40.7 L13.8 40.7 C12.8 40.7 12 40.1 12 39.2 Z' fill='%23efe1c7'/><path d='M15.8 35.5 C17.5 32.2 18.8 28.5 19.2 24.6 L25.8 24.6 C26.2 28.5 27.5 32.2 29.2 35.5 Z' fill='%23fdf6e8'/><rect x='17' y='22.2' width='11' height='2.8' rx='1.4' fill='%23f5ead4'/><circle cx='22.5' cy='16.5' r='5.8' fill='%23fdf6e8'/></g><path d='M19.4 14.5 A3.5 3.5 0 0 1 21.8 12.8' fill='none' stroke='%23ffffff' stroke-width='1.4' stroke-linecap='round'/></svg>");
+}
+
+.cg-wrap piece.white.rook,
+.mini-piece.white.rook {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><g stroke='%23423127' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='M10.5 39.2 C10.5 36.8 13.5 35.3 22.5 35.3 C31.5 35.3 34.5 36.8 34.5 39.2 C34.5 40.1 33.7 40.7 32.7 40.7 L12.3 40.7 C11.3 40.7 10.5 40.1 10.5 39.2 Z' fill='%23efe1c7'/><path d='M13.2 35.5 L14.6 32.8 L30.4 32.8 L31.8 35.5 Z' fill='%23f5ead4'/><path d='M15.2 32.8 L16.2 19.6 L28.8 19.6 L29.8 32.8 Z' fill='%23fdf6e8'/><path d='M14.2 19.6 L12.4 16.8 L32.6 16.8 L30.8 19.6 Z' fill='%23f5ead4'/><path d='M12.4 16.8 L12.4 10.5 Q12.4 9.2 13.7 9.2 L16.5 9.2 Q17.5 9.2 17.5 10.2 L17.5 12.8 L20 12.8 L20 10.2 Q20 9.2 21 9.2 L24 9.2 Q25 9.2 25 10.2 L25 12.8 L27.5 12.8 L27.5 10.2 Q27.5 9.2 28.5 9.2 L31.3 9.2 Q32.6 9.2 32.6 10.5 L32.6 16.8 Z' fill='%23fdf6e8'/><path d='M20.6 29.2 L20.6 25.3 A1.9 1.9 0 0 1 24.4 25.3 L24.4 29.2 Z' fill='%23e7d7bc'/></g></svg>");
+}
+
+.cg-wrap piece.white.knight,
+.mini-piece.white.knight {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><g stroke='%23423127' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='M10.5 39.2 C10.5 36.8 13.5 35.3 22.5 35.3 C31.5 35.3 34.5 36.8 34.5 39.2 C34.5 40.1 33.7 40.7 32.7 40.7 L12.3 40.7 C11.3 40.7 10.5 40.1 10.5 39.2 Z' fill='%23efe1c7'/><path d='M14.8 35.5 C15 30 18.2 26.8 20.6 23.2 C17.6 24.1 14.4 24.8 12.6 24.3 C11 23.9 10.3 22.3 11.2 20.6 C12.1 18.9 14.6 16.3 17.2 13.8 C18.2 12.6 18.8 10.4 19.8 8.7 C20.4 7.7 21.7 8 22.1 9.5 L22.7 11.2 C26.9 11.2 31.3 14.3 32.7 19.8 C33.9 24.6 32.8 30.8 31.2 35.5 Z' fill='%23fdf6e8'/><path d='M23.6 13.6 C27.2 14.4 29.8 17.6 30.2 22.6 C30.5 26.4 29.6 30.2 28.4 33.2' fill='none' stroke='%23cbb89c' stroke-width='1.5'/></g><circle cx='17.8' cy='17.1' r='1.35' fill='%23423127'/><circle cx='17.35' cy='16.65' r='0.45' fill='%23ffffff'/><circle cx='13.2' cy='21.5' r='0.8' fill='%23423127'/></svg>");
+}
+
+.cg-wrap piece.white.bishop,
+.mini-piece.white.bishop {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><g stroke='%23423127' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='M10.5 39.2 C10.5 36.8 13.5 35.3 22.5 35.3 C31.5 35.3 34.5 36.8 34.5 39.2 C34.5 40.1 33.7 40.7 32.7 40.7 L12.3 40.7 C11.3 40.7 10.5 40.1 10.5 39.2 Z' fill='%23efe1c7'/><path d='M15.2 35.5 C16.8 32.2 18 29.2 18.4 26.2 L26.6 26.2 C27 29.2 28.2 32.2 29.8 35.5 Z' fill='%23fdf6e8'/><rect x='16' y='23.6' width='13' height='2.8' rx='1.4' fill='%23f5ead4'/><path d='M17.4 23.6 C14.2 20.4 15.2 14.6 22.5 10.4 C29.8 14.6 30.8 20.4 27.6 23.6 Z' fill='%23fdf6e8'/><circle cx='22.5' cy='8.1' r='2.3' fill='%23fdf6e8'/><path d='M22.5 15.2 V20.4 M20 17.6 H25' fill='none' stroke-width='1.6'/></g></svg>");
+}
+
+.cg-wrap piece.white.queen,
+.mini-piece.white.queen {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><g stroke='%23423127' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M10 39.2 C10 36.8 13.5 35.3 22.5 35.3 C31.5 35.3 35 36.8 35 39.2 C35 40.1 34.2 40.7 33.2 40.7 L11.8 40.7 C10.8 40.7 10 40.1 10 39.2 Z' fill='%23efe1c7'/><path d='M13.2 35.5 C14.8 33.1 15.4 31.1 15.6 29.1 L29.4 29.1 C29.6 31.1 30.2 33.1 31.8 35.5 Z' fill='%23f5ead4'/><path d='M15.4 29.1 L10.2 15 L14.8 22.4 L16.2 11.8 L19.6 21.1 L22.5 10.4 L25.4 21.1 L28.8 11.8 L30.2 22.4 L34.8 15 L29.6 29.1 Z' fill='%23fdf6e8'/><circle cx='10.2' cy='14.3' r='2' fill='%23fdf6e8'/><circle cx='16.2' cy='11.1' r='2' fill='%23fdf6e8'/><circle cx='22.5' cy='9.5' r='2.2' fill='%23fdf6e8'/><circle cx='28.8' cy='11.1' r='2' fill='%23fdf6e8'/><circle cx='34.8' cy='14.3' r='2' fill='%23fdf6e8'/><path d='M15.2 29.4 Q22.5 27.6 29.8 29.4 M13.8 32.9 Q22.5 31.3 31.2 32.9' fill='none' stroke-width='1.4'/></g></svg>");
+}
+
+.cg-wrap piece.white.king,
+.mini-piece.white.king {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><g stroke='%23423127' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='M22.5 12.2 V5.2 M19.6 7.8 H25.4' fill='none' stroke-width='2.2'/><path d='M19.4 19.6 C19.4 14.4 20.8 12.2 22.5 12.2 C24.2 12.2 25.6 14.4 25.6 19.6 Z' fill='%23f5ead4'/><path d='M10 39.2 C10 36.8 13.5 35.3 22.5 35.3 C31.5 35.3 35 36.8 35 39.2 C35 40.1 34.2 40.7 33.2 40.7 L11.8 40.7 C10.8 40.7 10 40.1 10 39.2 Z' fill='%23efe1c7'/><path d='M13.4 35.5 C14.8 33.2 15.5 31.2 15.8 29.2 L29.2 29.2 C29.5 31.2 30.2 33.2 31.6 35.5 Z' fill='%23f5ead4'/><path d='M15.8 29.2 C11.4 25.2 9.8 20.2 12 16.5 C14 13.2 18.8 14 22.5 18.8 C26.2 14 31 13.2 33 16.5 C35.2 20.2 33.6 25.2 29.2 29.2 Z' fill='%23fdf6e8'/><path d='M22.5 18.8 V28.8 M15.4 29.5 Q22.5 27.6 29.6 29.5 M13.9 33.1 Q22.5 31.4 31.1 33.1' fill='none' stroke-width='1.45'/></g></svg>");
+}
+
+/* ================= BLACK PIECES (Carved Espresso + Warm Cream Trim) ================= */
+
+.cg-wrap piece.black.pawn,
+.mini-piece.black.pawn {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><g stroke='%23201612' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='M12 39.2 C12 36.8 14.8 35.3 22.5 35.3 C30.2 35.3 33 36.8 33 39.2 C33 40.1 32.2 40.7 31.2 40.7 L13.8 40.7 C12.8 40.7 12 40.1 12 39.2 Z' fill='%232e211b'/><path d='M15.8 35.5 C17.5 32.2 18.8 28.5 19.2 24.6 L25.8 24.6 C26.2 28.5 27.5 32.2 29.2 35.5 Z' fill='%23433229'/><rect x='17' y='22.2' width='11' height='2.8' rx='1.4' fill='%23362820'/><circle cx='22.5' cy='16.5' r='5.8' fill='%23433229'/></g><path d='M18.4 23.6 H26.6 M15.2 37.8 Q22.5 36.8 29.8 37.8' fill='none' stroke='%23e8d8c3' stroke-width='1.2' stroke-linecap='round'/><path d='M19.4 14.5 A3.5 3.5 0 0 1 21.8 12.8' fill='none' stroke='%23cbb89f' stroke-width='1.25' stroke-linecap='round'/></svg>");
+}
+
+.cg-wrap piece.black.rook,
+.mini-piece.black.rook {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><g stroke='%23201612' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='M10.5 39.2 C10.5 36.8 13.5 35.3 22.5 35.3 C31.5 35.3 34.5 36.8 34.5 39.2 C34.5 40.1 33.7 40.7 32.7 40.7 L12.3 40.7 C11.3 40.7 10.5 40.1 10.5 39.2 Z' fill='%232e211b'/><path d='M13.2 35.5 L14.6 32.8 L30.4 32.8 L31.8 35.5 Z' fill='%23362820'/><path d='M15.2 32.8 L16.2 19.6 L28.8 19.6 L29.8 32.8 Z' fill='%23433229'/><path d='M14.2 19.6 L12.4 16.8 L32.6 16.8 L30.8 19.6 Z' fill='%23362820'/><path d='M12.4 16.8 L12.4 10.5 Q12.4 9.2 13.7 9.2 L16.5 9.2 Q17.5 9.2 17.5 10.2 L17.5 12.8 L20 12.8 L20 10.2 Q20 9.2 21 9.2 L24 9.2 Q25 9.2 25 10.2 L25 12.8 L27.5 12.8 L27.5 10.2 Q27.5 9.2 28.5 9.2 L31.3 9.2 Q32.6 9.2 32.6 10.5 L32.6 16.8 Z' fill='%23433229'/></g><path d='M14 16.8 H31 M16.4 19.6 H28.6 M15.4 32.8 H29.6 M13.8 37.9 H31.2' fill='none' stroke='%23e8d8c3' stroke-width='1.15' stroke-linecap='round'/><path d='M20.6 29.2 L20.6 25.3 A1.9 1.9 0 0 1 24.4 25.3 L24.4 29.2 Z' fill='%23291d18' stroke='%23e8d8c3' stroke-width='1.15'/></svg>");
+}
+
+.cg-wrap piece.black.knight,
+.mini-piece.black.knight {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><g stroke='%23201612' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='M10.5 39.2 C10.5 36.8 13.5 35.3 22.5 35.3 C31.5 35.3 34.5 36.8 34.5 39.2 C34.5 40.1 33.7 40.7 32.7 40.7 L12.3 40.7 C11.3 40.7 10.5 40.1 10.5 39.2 Z' fill='%232e211b'/><path d='M14.8 35.5 C15 30 18.2 26.8 20.6 23.2 C17.6 24.1 14.4 24.8 12.6 24.3 C11 23.9 10.3 22.3 11.2 20.6 C12.1 18.9 14.6 16.3 17.2 13.8 C18.2 12.6 18.8 10.4 19.8 8.7 C20.4 7.7 21.7 8 22.1 9.5 L22.7 11.2 C26.9 11.2 31.3 14.3 32.7 19.8 C33.9 24.6 32.8 30.8 31.2 35.5 Z' fill='%23433229'/></g><path d='M23.6 13.6 C27.2 14.4 29.8 17.6 30.2 22.6 C30.5 26.4 29.6 30.2 28.4 33.2 M13.8 37.9 H31.2' fill='none' stroke='%23e8d8c3' stroke-width='1.25' stroke-linecap='round'/><circle cx='17.8' cy='17.1' r='1.45' fill='%23f3e6d3'/><circle cx='17.5' cy='17.1' r='0.55' fill='%23201612'/><circle cx='13.2' cy='21.5' r='0.8' fill='%23e8d8c3'/></svg>");
+}
+
+.cg-wrap piece.black.bishop,
+.mini-piece.black.bishop {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><g stroke='%23201612' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='M10.5 39.2 C10.5 36.8 13.5 35.3 22.5 35.3 C31.5 35.3 34.5 36.8 34.5 39.2 C34.5 40.1 33.7 40.7 32.7 40.7 L12.3 40.7 C11.3 40.7 10.5 40.1 10.5 39.2 Z' fill='%232e211b'/><path d='M15.2 35.5 C16.8 32.2 18 29.2 18.4 26.2 L26.6 26.2 C27 29.2 28.2 32.2 29.8 35.5 Z' fill='%23433229'/><rect x='16' y='23.6' width='13' height='2.8' rx='1.4' fill='%23362820'/><path d='M17.4 23.6 C14.2 20.4 15.2 14.6 22.5 10.4 C29.8 14.6 30.8 20.4 27.6 23.6 Z' fill='%23433229'/><circle cx='22.5' cy='8.1' r='2.3' fill='%23433229'/></g><path d='M22.5 15.2 V20.4 M20 17.6 H25 M17.5 25 H27.5 M13.8 37.9 H31.2' fill='none' stroke='%23e8d8c3' stroke-width='1.35' stroke-linecap='round'/></svg>");
+}
+
+.cg-wrap piece.black.queen,
+.mini-piece.black.queen {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><g stroke='%23201612' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M10 39.2 C10 36.8 13.5 35.3 22.5 35.3 C31.5 35.3 35 36.8 35 39.2 C35 40.1 34.2 40.7 33.2 40.7 L11.8 40.7 C10.8 40.7 10 40.1 10 39.2 Z' fill='%232e211b'/><path d='M13.2 35.5 C14.8 33.1 15.4 31.1 15.6 29.1 L29.4 29.1 C29.6 31.1 30.2 33.1 31.8 35.5 Z' fill='%23362820'/><path d='M15.4 29.1 L10.2 15 L14.8 22.4 L16.2 11.8 L19.6 21.1 L22.5 10.4 L25.4 21.1 L28.8 11.8 L30.2 22.4 L34.8 15 L29.6 29.1 Z' fill='%23433229'/><circle cx='10.2' cy='14.3' r='2' fill='%23433229'/><circle cx='16.2' cy='11.1' r='2' fill='%23433229'/><circle cx='22.5' cy='9.5' r='2.2' fill='%23433229'/><circle cx='28.8' cy='11.1' r='2' fill='%23433229'/><circle cx='34.8' cy='14.3' r='2' fill='%23433229'/></g><path d='M15.5 29.3 Q22.5 27.6 29.5 29.3 M14.2 32.8 Q22.5 31.3 30.8 32.8 M13.4 37.9 H31.6' fill='none' stroke='%23e8d8c3' stroke-width='1.25' stroke-linecap='round'/></svg>");
+}
+
+.cg-wrap piece.black.king,
+.mini-piece.black.king {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><g stroke='%23201612' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='M22.5 12.2 V5.2 M19.6 7.8 H25.4' fill='none' stroke='%232e211b' stroke-width='2.3'/><path d='M19.4 19.6 C19.4 14.4 20.8 12.2 22.5 12.2 C24.2 12.2 25.6 14.4 25.6 19.6 Z' fill='%23362820'/><path d='M10 39.2 C10 36.8 13.5 35.3 22.5 35.3 C31.5 35.3 35 36.8 35 39.2 C35 40.1 34.2 40.7 33.2 40.7 L11.8 40.7 C10.8 40.7 10 40.1 10 39.2 Z' fill='%232e211b'/><path d='M13.4 35.5 C14.8 33.2 15.5 31.2 15.8 29.2 L29.2 29.2 C29.5 31.2 30.2 33.2 31.6 35.5 Z' fill='%23362820'/><path d='M15.8 29.2 C11.4 25.2 9.8 20.2 12 16.5 C14 13.2 18.8 14 22.5 18.8 C26.2 14 31 13.2 33 16.5 C35.2 20.2 33.6 25.2 29.2 29.2 Z' fill='%23433229'/></g><path d='M22.5 18.8 V28.5 M15.5 29.4 Q22.5 27.6 29.5 29.4 M14.2 33 Q22.5 31.4 30.8 33 M13.4 37.9 H31.6' fill='none' stroke='%23e8d8c3' stroke-width='1.25' stroke-linecap='round'/></svg>");
+}
