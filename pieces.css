@@ -1,4 +1,4 @@
-/* pieces.css — Classic Cold & Sharp Monolithic Staunton Piece Set */
+/* pieces.css (v2) — Classic Merida Tournament Staunton Set */
 
 .cg-wrap piece,
 .mini-piece {
@@ -7,71 +7,69 @@
   background-repeat: no-repeat;
 }
 
-/* Crisp cold shadow for subtle board separation */
+/* Soft depth so pieces sit gracefully on every board theme */
 .cg-wrap piece {
-  filter: drop-shadow(0 2px 2.5px rgba(10, 15, 24, 0.28));
+  filter: drop-shadow(0 2px 2.5px rgba(34, 24, 16, 0.22));
 }
 
-/* ================= WHITE PIECES (Cold Alabaster + Deep Slate-Obsidian) ================= */
-
+/* White Pieces */
 .cg-wrap piece.white.pawn,
 .mini-piece.white.pawn {
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><defs><linearGradient id='w' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f8fafc'/><stop offset='1' stop-color='%23cfd8e3'/></linearGradient></defs><g fill='url(%23w)' stroke='%23131922' stroke-width='1.55' stroke-linejoin='miter' stroke-miterlimit='3'><path d='M11.5 40 L12.5 36.5 L15.5 35 C17.6 31.5 18.8 27.8 19.3 23.5 L16.8 23.5 L17.8 21.3 L27.2 21.3 L28.2 23.5 L25.7 23.5 C26.2 27.8 27.4 31.5 29.5 35 L32.5 36.5 L33.5 40 Z'/><circle cx='22.5' cy='16.7' r='4.7'/></g><path d='M13.2 36.8 H31.8 M16.0 34.9 H29.0 M19.2 23.5 H25.8' fill='none' stroke='%234b596b' stroke-width='1.1'/></svg>");
+  background-image: url("https://cdn.jsdelivr.net/npm/chess-viewer@0.3.0/dist/images/pieces/merida/wP.svg");
 }
 
 .cg-wrap piece.white.rook,
 .mini-piece.white.rook {
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><defs><linearGradient id='w' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f8fafc'/><stop offset='1' stop-color='%23cfd8e3'/></linearGradient></defs><path d='M10.5 40 L11.5 36.5 L14.2 34.5 L15.8 18.5 L12.5 16 L12.5 9.5 L16.5 9.5 L16.5 12.6 L20.2 12.6 L20.2 9.5 L24.8 9.5 L24.8 12.6 L28.5 12.6 L28.5 9.5 L32.5 9.5 L32.5 16 L29.2 18.5 L30.8 34.5 L33.5 36.5 L34.5 40 Z' fill='url(%23w)' stroke='%23131922' stroke-width='1.55' stroke-linejoin='miter' stroke-miterlimit='3'/><path d='M13.2 16 H31.8 M15.8 18.6 H29.2 M14.6 34.5 H30.4 M12.2 36.8 H32.8' fill='none' stroke='%234b596b' stroke-width='1.15'/></svg>");
+  background-image: url("https://cdn.jsdelivr.net/npm/chess-viewer@0.3.0/dist/images/pieces/merida/wR.svg");
 }
 
 .cg-wrap piece.white.knight,
 .mini-piece.white.knight {
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><defs><linearGradient id='w' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f8fafc'/><stop offset='1' stop-color='%23cfd8e3'/></linearGradient></defs><g fill='url(%23w)' stroke='%23131922' stroke-width='1.55' stroke-linejoin='miter' stroke-miterlimit='3'><path d='M14.2 36.5 C14.6 31.2 17.8 27.6 20.6 23.4 L17.6 22.0 L12.8 25.0 L10.3 23.2 L10.8 20.6 L16.8 13.8 L19.4 8.0 L22.0 11.4 C27.8 11.8 32.4 16.2 33.4 23.4 C34.0 28.0 32.9 32.6 31.2 36.5 Z'/><path d='M10.5 40 L11.5 36.5 L33.5 36.5 L34.5 40 Z'/></g><path d='M23.6 13.6 C27.8 14.8 30.6 18.8 30.5 24.8 C30.4 28.6 29.6 32.2 28.4 35.0 M12.2 21.8 L13.3 21.0' fill='none' stroke='%234b596b' stroke-width='1.2'/><path d='M16.1 16.8 L18.8 15.5 L17.6 17.6 Z' fill='%23131922'/></svg>");
+  background-image: url("https://cdn.jsdelivr.net/npm/chess-viewer@0.3.0/dist/images/pieces/merida/wN.svg");
 }
 
 .cg-wrap piece.white.bishop,
 .mini-piece.white.bishop {
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><defs><linearGradient id='w' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f8fafc'/><stop offset='1' stop-color='%23cfd8e3'/></linearGradient></defs><g fill='url(%23w)' stroke='%23131922' stroke-width='1.55' stroke-linejoin='miter' stroke-miterlimit='3'><path d='M10.5 40 L11.8 36.5 L15.0 34.8 C17.0 31.8 18.3 28.8 18.8 25.5 L15.8 25.5 L16.8 23.2 L28.2 23.2 L29.2 25.5 L26.2 25.5 C26.7 28.8 28.0 31.8 30.0 34.8 L33.2 36.5 L34.5 40 Z'/><path d='M17.0 23.2 C13.8 19.6 15.4 13.6 22.5 9.8 C25.4 11.4 27.6 13.3 28.8 15.7 L23.2 19.2 L24.2 20.6 L29.3 17.7 C29.6 19.9 29.0 21.8 27.8 23.2 Z'/><path d='M22.5 5.4 L24.5 7.7 L22.5 10.0 L20.5 7.7 Z'/></g><path d='M16.8 25.5 H28.2 M15.4 34.8 H29.6 M12.2 36.8 H32.8' fill='none' stroke='%234b596b' stroke-width='1.15'/></svg>");
+  background-image: url("https://cdn.jsdelivr.net/npm/chess-viewer@0.3.0/dist/images/pieces/merida/wB.svg");
 }
 
 .cg-wrap piece.white.queen,
 .mini-piece.white.queen {
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><defs><linearGradient id='w' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f8fafc'/><stop offset='1' stop-color='%23cfd8e3'/></linearGradient></defs><path d='M10 40 L11.2 36.5 L14.2 34.5 L15.6 29.2 L8.8 13.5 L14.8 22.8 L15.2 10.2 L19.2 21.5 L22.5 8.0 L25.8 21.5 L29.8 10.2 L30.2 22.8 L36.2 13.5 L29.4 29.2 L30.8 34.5 L33.8 36.5 L35 40 Z' fill='url(%23w)' stroke='%23131922' stroke-width='1.55' stroke-linejoin='miter' stroke-miterlimit='3'/><path d='M15.6 29.2 H29.4 M14.8 32.0 H30.2 M14.2 34.5 H30.8 M11.8 36.8 H33.2' fill='none' stroke='%234b596b' stroke-width='1.15'/></svg>");
+  background-image: url("https://cdn.jsdelivr.net/npm/chess-viewer@0.3.0/dist/images/pieces/merida/wQ.svg");
 }
 
 .cg-wrap piece.white.king,
 .mini-piece.white.king {
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><defs><linearGradient id='w' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f8fafc'/><stop offset='1' stop-color='%23cfd8e3'/></linearGradient></defs><g fill='url(%23w)' stroke='%23131922' stroke-width='1.55' stroke-linejoin='miter' stroke-miterlimit='3'><path d='M21.3 12.4 V9.1 H18.7 V6.7 H21.3 V4.6 H23.7 V6.7 H26.3 V9.1 H23.7 V12.4 Z'/><path d='M19.2 17.2 L22.5 11.8 L25.8 17.2 Z'/><path d='M10 40 L11.2 36.5 L14.2 34.5 L15.6 29.2 C10.6 25.0 9.6 19.6 11.6 15.8 C13.4 12.6 18.2 12.8 22.5 16.6 C26.8 12.8 31.6 12.6 33.4 15.8 C35.4 19.6 34.4 25.0 29.4 29.2 L30.8 34.5 L33.8 36.5 L35 40 Z'/></g><path d='M22.5 16.6 V29.0 M15.6 29.2 H29.4 M14.8 32.0 H30.2 M14.2 34.5 H30.8 M11.8 36.8 H33.2' fill='none' stroke='%234b596b' stroke-width='1.15'/></svg>");
+  background-image: url("https://cdn.jsdelivr.net/npm/chess-viewer@0.3.0/dist/images/pieces/merida/wK.svg");
 }
 
-/* ================= BLACK PIECES (Cold Obsidian + Ice-Silver Trim) ================= */
-
+/* Black Pieces */
 .cg-wrap piece.black.pawn,
 .mini-piece.black.pawn {
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><defs><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23333d4b'/><stop offset='1' stop-color='%2311161d'/></linearGradient></defs><g fill='url(%23b)' stroke='%230a0e14' stroke-width='1.45' stroke-linejoin='miter' stroke-miterlimit='3'><path d='M11.5 40 L12.5 36.5 L15.5 35 C17.6 31.5 18.8 27.8 19.3 23.5 L16.8 23.5 L17.8 21.3 L27.2 21.3 L28.2 23.5 L25.7 23.5 C26.2 27.8 27.4 31.5 29.5 35 L32.5 36.5 L33.5 40 Z'/><circle cx='22.5' cy='16.7' r='4.7'/></g><path d='M13.4 36.8 H31.6 M16.4 34.9 H28.6 M18.4 23.4 H26.6' fill='none' stroke='%23cfd9e5' stroke-width='1.15'/></svg>");
+  background-image: url("https://cdn.jsdelivr.net/npm/chess-viewer@0.3.0/dist/images/pieces/merida/bP.svg");
 }
 
 .cg-wrap piece.black.rook,
 .mini-piece.black.rook {
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><defs><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23333d4b'/><stop offset='1' stop-color='%2311161d'/></linearGradient></defs><path d='M10.5 40 L11.5 36.5 L14.2 34.5 L15.8 18.5 L12.5 16 L12.5 9.5 L16.5 9.5 L16.5 12.6 L20.2 12.6 L20.2 9.5 L24.8 9.5 L24.8 12.6 L28.5 12.6 L28.5 9.5 L32.5 9.5 L32.5 16 L29.2 18.5 L30.8 34.5 L33.5 36.5 L34.5 40 Z' fill='url(%23b)' stroke='%230a0e14' stroke-width='1.45' stroke-linejoin='miter' stroke-miterlimit='3'/><path d='M13.6 16 H31.4 M16.2 18.6 H28.8 M14.8 34.5 H30.2 M12.4 36.8 H32.6' fill='none' stroke='%23cfd9e5' stroke-width='1.15'/></svg>");
+  background-image: url("https://cdn.jsdelivr.net/npm/chess-viewer@0.3.0/dist/images/pieces/merida/bR.svg");
 }
 
 .cg-wrap piece.black.knight,
 .mini-piece.black.knight {
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><defs><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23333d4b'/><stop offset='1' stop-color='%2311161d'/></linearGradient></defs><g fill='url(%23b)' stroke='%230a0e14' stroke-width='1.45' stroke-linejoin='miter' stroke-miterlimit='3'><path d='M14.2 36.5 C14.6 31.2 17.8 27.6 20.6 23.4 L17.6 22.0 L12.8 25.0 L10.3 23.2 L10.8 20.6 L16.8 13.8 L19.4 8.0 L22.0 11.4 C27.8 11.8 32.4 16.2 33.4 23.4 C34.0 28.0 32.9 32.6 31.2 36.5 Z'/><path d='M10.5 40 L11.5 36.5 L33.5 36.5 L34.5 40 Z'/></g><path d='M23.6 13.6 C27.8 14.8 30.6 18.8 30.5 24.8 C30.4 28.6 29.6 32.2 28.4 35.0 M12.2 21.8 L13.3 21.0 M12.4 36.8 H32.6' fill='none' stroke='%23cfd9e5' stroke-width='1.2'/><path d='M16.1 16.8 L18.8 15.5 L17.6 17.6 Z' fill='%23e2e8f0'/></svg>");
+  background-image: url("https://cdn.jsdelivr.net/npm/chess-viewer@0.3.0/dist/images/pieces/merida/bN.svg");
 }
 
 .cg-wrap piece.black.bishop,
 .mini-piece.black.bishop {
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><defs><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23333d4b'/><stop offset='1' stop-color='%2311161d'/></linearGradient></defs><g fill='url(%23b)' stroke='%230a0e14' stroke-width='1.45' stroke-linejoin='miter' stroke-miterlimit='3'><path d='M10.5 40 L11.8 36.5 L15.0 34.8 C17.0 31.8 18.3 28.8 18.8 25.5 L15.8 25.5 L16.8 23.2 L28.2 23.2 L29.2 25.5 L26.2 25.5 C26.7 28.8 28.0 31.8 30.0 34.8 L33.2 36.5 L34.5 40 Z'/><path d='M17.0 23.2 C13.8 19.6 15.4 13.6 22.5 9.8 C25.4 11.4 27.6 13.3 28.8 15.7 L23.2 19.2 L24.2 20.6 L29.3 17.7 C29.6 19.9 29.0 21.8 27.8 23.2 Z'/><path d='M22.5 5.4 L24.5 7.7 L22.5 10.0 L20.5 7.7 Z'/></g><path d='M17.4 25.4 H27.6 M15.6 34.8 H29.4 M12.4 36.8 H32.6' fill='none' stroke='%23cfd9e5' stroke-width='1.15'/></svg>");
+  background-image: url("https://cdn.jsdelivr.net/npm/chess-viewer@0.3.0/dist/images/pieces/merida/bB.svg");
 }
 
 .cg-wrap piece.black.queen,
 .mini-piece.black.queen {
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><defs><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23333d4b'/><stop offset='1' stop-color='%2311161d'/></linearGradient></defs><path d='M10 40 L11.2 36.5 L14.2 34.5 L15.6 29.2 L8.8 13.5 L14.8 22.8 L15.2 10.2 L19.2 21.5 L22.5 8.0 L25.8 21.5 L29.8 10.2 L30.2 22.8 L36.2 13.5 L29.4 29.2 L30.8 34.5 L33.8 36.5 L35 40 Z' fill='url(%23b)' stroke='%230a0e14' stroke-width='1.45' stroke-linejoin='miter' stroke-miterlimit='3'/><path d='M16.0 29.2 H29.0 M15.0 32.0 H30.0 M14.6 34.5 H30.4 M12.2 36.8 H32.8' fill='none' stroke='%23cfd9e5' stroke-width='1.15'/></svg>");
+  background-image: url("https://cdn.jsdelivr.net/npm/chess-viewer@0.3.0/dist/images/pieces/merida/bQ.svg");
 }
 
 .cg-wrap piece.black.king,
 .mini-piece.black.king {
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'><defs><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23333d4b'/><stop offset='1' stop-color='%2311161d'/></linearGradient></defs><g fill='url(%23b)' stroke='%230a0e14' stroke-width='1.45' stroke-linejoin='miter' stroke-miterlimit='3'><path d='M21.3 12.4 V9.1 H18.7 V6.7 H21.3 V4.6 H23.7 V6.7 H26.3 V9.1 H23.7 V12.4 Z'/><path d='M19.2 17.2 L22.5 11.8 L25.8 17.2 Z'/><path d='M10 40 L11.2 36.5 L14.2 34.5 L15.6 29.2 C10.6 25.0 9.6 19.6 11.6 15.8 C13.4 12.6 18.2 12.8 22.5 16.6 C26.8 12.8 31.6 12.6 33.4 15.8 C35.4 19.6 34.4 25.0 29.4 29.2 L30.8 34.5 L33.8 36.5 L35 40 Z'/></g><path d='M22.5 16.6 V28.8 M16.0 29.2 H29.0 M15.0 32.0 H30.0 M14.6 34.5 H30.4 M12.2 36.8 H32.8' fill='none' stroke='%23cfd9e5' stroke-width='1.15'/></svg>");
+  background-image: url("https://cdn.jsdelivr.net/npm/chess-viewer@0.3.0/dist/images/pieces/merida/bK.svg");
 }
