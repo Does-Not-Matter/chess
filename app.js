@@ -1,4 +1,4 @@
-// app.js — Core chess rules, Firebase sync, drift-free clocks & classic UI
+// app.js — Core chess rules, Firebase sync, live chat, drift-free clocks & full-site themes
 import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
 import { Chessground } from "https://cdn.jsdelivr.net/npm/chessground@9.2.1/+esm";
 import {
@@ -6,6 +6,9 @@ import {
   set,
   update,
   push,
+  remove,
+  query,
+  limitToLast,
   onValue,
   onDisconnect
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
@@ -70,20 +73,37 @@ const dom = {
   historyLabel: document.getElementById("history-label"),
   backLiveBtn: document.getElementById("back-live-btn"),
 
+  // Tabs (Moves & Chat)
+  tabMovesBtn: document.getElementById("tab-moves-btn"),
+  tabChatBtn: document.getElementById("tab-chat-btn"),
+  movesToolbar: document.getElementById("moves-toolbar"),
+  chatToolbar: document.getElementById("chat-toolbar"),
+  movesPane: document.getElementById("moves-pane"),
+  chatPane: document.getElementById("chat-pane"),
   moveCountBadge: document.getElementById("move-count-badge"),
+  chatUnreadBadge: document.getElementById("chat-unread-badge"),
+
   moveList: document.getElementById("move-list"),
   navStart: document.getElementById("nav-start"),
   navPrev: document.getElementById("nav-prev"),
   navNext: document.getElementById("nav-next"),
   navLive: document.getElementById("nav-live"),
 
+  // Chat elements
+  chatMessages: document.getElementById("chat-messages"),
+  chatForm: document.getElementById("chat-form"),
+  chatInput: document.getElementById("chat-input"),
+  chatSendBtn: document.getElementById("chat-send-btn"),
+  clearChatBtn: document.getElementById("clear-chat-btn"),
+
+  // Action buttons
   flipBtn: document.getElementById("flip-btn"),
   takebackBtn: document.getElementById("takeback-btn"),
   drawBtn: document.getElementById("draw-btn"),
   resignBtn: document.getElementById("resign-btn"),
   newGameBtn: document.getElementById("new-game-btn"),
-  copyPgnBtn: document.getElementById("copy-pgn-btn"),
 
+  // Modals & Toasts
   newGameModal: document.getElementById("new-game-modal"),
   ngWarning: document.getElementById("ng-warning"),
   tcPresetBtns: document.querySelectorAll(".preset-btn"),
@@ -154,7 +174,6 @@ function playSound(type) {
 
     const now = audioCtx.currentTime;
     if (type === "move") {
-      // Soft wooden tap
       osc.type = "triangle";
       osc.frequency.setValueAtTime(195, now);
       osc.frequency.exponentialRampToValueAtTime(92, now + 0.055);
@@ -163,7 +182,6 @@ function playSound(type) {
       osc.start(now);
       osc.stop(now + 0.065);
     } else if (type === "capture") {
-      // Crisp lower thud
       osc.type = "sawtooth";
       osc.frequency.setValueAtTime(160, now);
       osc.frequency.exponentialRampToValueAtTime(66, now + 0.085);
@@ -187,6 +205,15 @@ function playSound(type) {
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
       osc.start(now);
       osc.stop(now + 0.3);
+    } else if (type === "chat") {
+      // Gentle two-note chime for incoming chat messages
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(580, now);
+      osc.frequency.setValueAtTime(740, now + 0.06);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      osc.start(now);
+      osc.stop(now + 0.15);
     }
   } catch {
     // Ignore autoplay blocks until user interacts
@@ -210,6 +237,13 @@ let pendingPromotion = null;
 let lastGameId = gameState.gameId;
 let lastMoveCount = 0;
 let archivedGameId = null;
+
+// Chat & Tab state
+let activeTab = "moves"; // "moves" | "chat"
+let chatList = [];
+let unreadChatCount = 0;
+let chatInitialized = false;
+let lastSeenMsgId = null;
 
 function createDefaultGameState(initialSec, incrementSec) {
   const initialMs = initialSec * 1000;
@@ -429,6 +463,7 @@ function renderAll() {
   renderMoveList();
   renderRequestBanner();
   renderHistoryBanner(isViewingHistory);
+  updateChatPlaceholder();
   updateButtonStates();
   renderClocks();
 }
@@ -513,7 +548,7 @@ function renderStatus(turnColor) {
       ? `${gameState.winner === "white" ? "White" : "Black"} wins`
       : "Game drawn";
     dom.statusText.textContent = `${winnerText} · ${gameState.endReason}`;
-    dom.subStatus.textContent = "Start a rematch or copy the PGN to review.";
+    dom.subStatus.textContent = "Start a rematch or inspect the move history below.";
   }
 }
 
@@ -605,10 +640,166 @@ function updateButtonStates() {
   dom.navPrev.disabled = !hasMoves || curPly === 0;
   dom.navNext.disabled = viewPly === null;
   dom.navLive.disabled = viewPly === null;
+
+  dom.clearChatBtn.disabled = chatList.length === 0;
 }
 
 // ============================================================================
-// 6. DRIFT-FREE CLOCK ENGINE
+// 6. REAL-TIME TWO-PLAYER CHAT
+// ============================================================================
+function formatTime24(ts) {
+  const d = new Date(ts);
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mm = String(d.getMinutes()).padStart(2, "0");
+  return `${hh}:${mm}`;
+}
+
+function getChatSenderSide() {
+  // In Sandbox mode, sends as whoever's turn it is so both sides can be tested locally
+  if (mySeat === "both") return chess.turn() === "w" ? "white" : "black";
+  return mySeat;
+}
+
+function updateChatPlaceholder() {
+  if (mySeat === "both") {
+    const side = chess.turn() === "w" ? "White" : "Black";
+    dom.chatInput.placeholder = `Message as ${side}…`;
+  } else {
+    dom.chatInput.placeholder = "Write a message…";
+  }
+}
+
+function setActiveTab(tab) {
+  activeTab = tab;
+  const isMoves = tab === "moves";
+
+  dom.tabMovesBtn.classList.toggle("active", isMoves);
+  dom.tabMovesBtn.setAttribute("aria-selected", String(isMoves));
+  dom.tabChatBtn.classList.toggle("active", !isMoves);
+  dom.tabChatBtn.setAttribute("aria-selected", String(!isMoves));
+
+  dom.movesToolbar.classList.toggle("hidden", !isMoves);
+  dom.chatToolbar.classList.toggle("hidden", isMoves);
+  dom.movesPane.classList.toggle("hidden", !isMoves);
+  dom.chatPane.classList.toggle("hidden", isMoves);
+
+  if (!isMoves) {
+    unreadChatCount = 0;
+    renderUnreadBadge();
+    dom.chatMessages.scrollTop = dom.chatMessages.scrollHeight;
+  }
+}
+
+function renderUnreadBadge() {
+  if (unreadChatCount > 0 && activeTab !== "chat") {
+    dom.chatUnreadBadge.textContent = unreadChatCount > 9 ? "9+" : String(unreadChatCount);
+    dom.chatUnreadBadge.classList.remove("hidden");
+  } else {
+    dom.chatUnreadBadge.classList.add("hidden");
+  }
+}
+
+function renderChatMessages() {
+  dom.clearChatBtn.disabled = chatList.length === 0;
+
+  if (chatList.length === 0) {
+    dom.chatMessages.innerHTML = `
+      <div class="empty-chat">
+        No messages yet.<br />
+        <span>Say hello or talk a little friendly trash.</span>
+      </div>`;
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  for (const msg of chatList) {
+    const isMine = mySeat === "both" ? msg.sender === "white" : msg.sender === mySeat;
+    const row = document.createElement("div");
+    row.className = `chat-row ${isMine ? "mine" : "theirs"}`;
+
+    const meta = document.createElement("div");
+    meta.className = "chat-meta";
+
+    const senderEl = document.createElement("span");
+    senderEl.className = "chat-sender";
+    if (mySeat === "both") {
+      senderEl.textContent = msg.sender === "white" ? "White" : "Black";
+    } else {
+      senderEl.textContent = isMine ? "You" : msg.sender === "white" ? "White" : "Black";
+    }
+
+    const timeEl = document.createElement("span");
+    timeEl.textContent = formatTime24(msg.timestamp);
+
+    meta.appendChild(senderEl);
+    meta.appendChild(timeEl);
+
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble";
+    bubble.textContent = msg.text; // Safe plain-text rendering
+
+    row.appendChild(meta);
+    row.appendChild(bubble);
+    frag.appendChild(row);
+  }
+
+  dom.chatMessages.innerHTML = "";
+  dom.chatMessages.appendChild(frag);
+  dom.chatMessages.scrollTop = dom.chatMessages.scrollHeight;
+}
+
+function applyIncomingChat(messages) {
+  const latest = messages.length > 0 ? messages[messages.length - 1] : null;
+  const isNewMessage = chatInitialized && latest && latest.id !== lastSeenMsgId;
+
+  chatList = messages;
+  lastSeenMsgId = latest ? latest.id : null;
+  chatInitialized = true;
+
+  if (isNewMessage) {
+    const fromOther = mySeat !== "both" && latest.sender !== mySeat;
+    if (fromOther) {
+      playSound("chat");
+      if (activeTab !== "chat") {
+        unreadChatCount++;
+        renderUnreadBadge();
+      }
+    }
+  }
+
+  renderChatMessages();
+}
+
+function sendChatMessage(rawText) {
+  const text = rawText.trim();
+  if (!text) return;
+
+  const payload = {
+    sender: getChatSenderSide(),
+    text,
+    timestamp: Date.now()
+  };
+
+  if (isFirebaseConfigured && db) {
+    push(ref(db, `${GAME_PATH}/chat`), payload);
+  } else {
+    // Local Sandbox Mode
+    const localMsg = { id: `local_${Date.now()}_${Math.random()}`, ...payload };
+    applyIncomingChat([...chatList, localMsg]);
+  }
+}
+
+function clearChatHistory() {
+  if (isFirebaseConfigured && db) {
+    remove(ref(db, `${GAME_PATH}/chat`));
+  } else {
+    applyIncomingChat([]);
+  }
+  showToast("Chat cleared");
+}
+
+// ============================================================================
+// 7. DRIFT-FREE CLOCK ENGINE
 // ============================================================================
 function formatClock(ms) {
   if (ms === null || ms === undefined) return "∞";
@@ -678,7 +869,7 @@ function declareTimeout(flaggedColor) {
 }
 
 // ============================================================================
-// 7. FIREBASE REALTIME SYNC & PRESENCE (With Local Sandbox Fallback)
+// 8. FIREBASE REALTIME SYNC & PRESENCE (With Local Sandbox Fallback)
 // ============================================================================
 function applyIncomingState(data) {
   if (!data) return;
@@ -769,7 +960,9 @@ function connectSync() {
     dom.modeBadge.textContent = "Local Sandbox";
     dom.modeBadge.classList.add("sandbox");
     presenceState = { white: true, black: true };
+    chatInitialized = true;
     applyIncomingState(gameState);
+    renderChatMessages();
     return;
   }
 
@@ -786,11 +979,21 @@ function connectSync() {
     renderAll();
   });
 
+  // Listen to latest 100 chat messages
+  const chatQuery = query(ref(db, `${GAME_PATH}/chat`), limitToLast(100));
+  onValue(chatQuery, (snap) => {
+    const list = [];
+    snap.forEach((child) => {
+      list.push({ id: child.key, ...child.val() });
+    });
+    applyIncomingChat(list);
+  });
+
   registerPresence(mySeat);
 }
 
 // ============================================================================
-// 8. UI CONTROLS & MODALS (No Keyboard Shortcuts)
+// 9. UI CONTROLS & MODALS (No Global Keyboard Shortcuts)
 // ============================================================================
 function updateSeatUI() {
   dom.seatBtns.forEach((btn) => {
@@ -820,13 +1023,14 @@ dom.seatBtns.forEach((btn) => {
     updateSeatUI();
     registerPresence(mySeat);
     renderAll();
+    renderChatMessages();
     showToast(
       mySeat === "both" ? "Switched to Local Sandbox" : `Playing as ${mySeat === "white" ? "White" : "Black"}`
     );
   });
 });
 
-// Board theme (with fallback if an old theme name is stored)
+// Full-site theme switcher
 const rawTheme = localStorage.getItem("chess_theme");
 const savedTheme = VALID_THEMES.includes(rawTheme) ? rawTheme : "wood";
 document.body.dataset.theme = savedTheme;
@@ -843,6 +1047,33 @@ dom.soundToggle.addEventListener("click", () => {
   localStorage.setItem("chess_sound", soundEnabled ? "on" : "off");
   updateSoundIcon();
   showToast(soundEnabled ? "Sound on" : "Sound muted");
+});
+
+// Moves / Chat tab switching
+dom.tabMovesBtn.addEventListener("click", () => setActiveTab("moves"));
+dom.tabChatBtn.addEventListener("click", () => setActiveTab("chat"));
+
+// Chat form submit (keeps mobile keyboard open after sending)
+dom.chatSendBtn.addEventListener("pointerdown", (e) => {
+  // Prevents button tap from blurring the input and dismissing mobile keyboard
+  e.preventDefault();
+});
+
+dom.chatForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  sendChatMessage(dom.chatInput.value);
+  dom.chatInput.value = "";
+  dom.chatInput.focus();
+});
+
+dom.clearChatBtn.addEventListener("click", () => {
+  if (chatList.length === 0) return;
+  openConfirmModal({
+    title: "Clear Chat?",
+    body: "This will delete all chat messages for both players.",
+    confirmText: "Clear Chat",
+    onConfirm: clearChatHistory
+  });
 });
 
 // Promotion picker
@@ -1018,19 +1249,8 @@ dom.cfOk.addEventListener("click", () => {
   });
 });
 
-// Copy PGN
-dom.copyPgnBtn.addEventListener("click", async () => {
-  const pgn = chess.pgn() || START_FEN;
-  try {
-    await navigator.clipboard.writeText(pgn);
-    showToast("PGN copied to clipboard");
-  } catch {
-    showToast("Could not access clipboard");
-  }
-});
-
 // ============================================================================
-// 9. BOOTSTRAP
+// 10. BOOTSTRAP
 // ============================================================================
 updateSeatUI();
 initBoard();
