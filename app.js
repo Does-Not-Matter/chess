@@ -22,6 +22,7 @@ const GAME_PATH = "games/main";
 const HISTORY_PATH = "games/history";
 
 const VALID_THEMES = ["wood", "matcha", "rosewood", "porcelain"];
+const VALID_PIECES = ["maestro", "tatiana", "staunty", "merida", "california"];
 const VALID_TCS = ["0|0", "180|2", "300|0", "600|0", "600|5", "900|10"];
 
 const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9 };
@@ -32,6 +33,7 @@ const dom = {
   modeBadge: document.getElementById("mode-badge"),
   seatBtns: document.querySelectorAll(".seat-btn"),
   themeSelect: document.getElementById("theme-select"),
+  pieceSelect: document.getElementById("piece-select"),
   soundToggle: document.getElementById("sound-toggle"),
   iconSoundOn: document.getElementById("icon-sound-on"),
   iconSoundOff: document.getElementById("icon-sound-off"),
@@ -1046,6 +1048,16 @@ dom.themeSelect.value = savedTheme;
 dom.themeSelect.addEventListener("change", (e) => {
   document.body.dataset.theme = e.target.value;
   localStorage.setItem("chess_theme", e.target.value);
+});
+
+// Piece style switcher (saved in localStorage)
+const rawPieces = localStorage.getItem("chess_pieces");
+const savedPieces = VALID_PIECES.includes(rawPieces) ? rawPieces : "maestro";
+document.body.dataset.pieces = savedPieces;
+dom.pieceSelect.value = savedPieces;
+dom.pieceSelect.addEventListener("change", (e) => {
+  document.body.dataset.pieces = e.target.value;
+  localStorage.setItem("chess_pieces", e.target.value);
 });
 
 // Sound toggle
