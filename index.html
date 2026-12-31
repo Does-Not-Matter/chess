@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9.2.1/assets/chessground.base.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9.2.1/assets/chessground.cburnett.css" />
 
-  <!-- Custom styles & board themes -->
+  <!-- Custom styles & full-site themes -->
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body data-theme="wood">
@@ -49,13 +49,18 @@
           </button>
         </div>
 
-        <!-- Board Theme Selector -->
-        <select id="theme-select" class="select-input" aria-label="Board theme">
-          <option value="wood">Classic Wood</option>
-          <option value="matcha">Matcha</option>
-          <option value="rosewood">Rosewood</option>
-          <option value="porcelain">Porcelain</option>
-        </select>
+        <!-- Theme Selector (uses inline chevron so icon color matches active theme) -->
+        <div class="select-wrap">
+          <select id="theme-select" class="select-input" aria-label="Site and board theme">
+            <option value="wood">Classic Wood</option>
+            <option value="matcha">Matcha</option>
+            <option value="rosewood">Rosewood</option>
+            <option value="porcelain">Porcelain</option>
+          </select>
+          <svg class="select-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
 
         <!-- Sound Toggle -->
         <button id="sound-toggle" class="icon-btn" title="Toggle sound" aria-label="Toggle sound">
@@ -147,7 +152,7 @@
         </div>
       </section>
 
-      <!-- Right Column: Status, Requests, Move History & Aligned Controls -->
+      <!-- Right Column: Status, Requests, Moves/Chat Tabs & Aligned Controls -->
       <aside class="side-panel">
         <!-- Live Match Status Card -->
         <div class="card status-card">
@@ -174,14 +179,22 @@
           <button id="back-live-btn" class="btn-honey btn-sm">Back to Live</button>
         </div>
 
-        <!-- Move History Card -->
-        <div class="card moves-card">
-          <div class="moves-header">
-            <div class="moves-title">
-              <span>Move History</span>
-              <span id="move-count-badge" class="count-badge">0</span>
+        <!-- Tabbed Moves & Chat Card -->
+        <div class="card panel-card">
+          <div class="panel-header">
+            <div class="tab-switcher" role="tablist" aria-label="Panel view">
+              <button id="tab-moves-btn" class="tab-btn active" role="tab" aria-selected="true" data-tab="moves">
+                <span>Moves</span>
+                <span id="move-count-badge" class="count-badge">0</span>
+              </button>
+              <button id="tab-chat-btn" class="tab-btn" role="tab" aria-selected="false" data-tab="chat">
+                <span>Chat</span>
+                <span id="chat-unread-badge" class="unread-badge hidden">0</span>
+              </button>
             </div>
-            <div class="nav-buttons">
+
+            <!-- Move Navigation Buttons (Visible on Moves tab) -->
+            <div id="moves-toolbar" class="nav-buttons">
               <button id="nav-start" class="icon-btn-sm" title="Start of game" aria-label="First move">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
               </button>
@@ -195,17 +208,51 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
               </button>
             </div>
+
+            <!-- Chat Toolbar (Visible on Chat tab) -->
+            <div id="chat-toolbar" class="chat-toolbar hidden">
+              <button id="clear-chat-btn" class="text-action-btn" title="Clear chat history">Clear</button>
+            </div>
           </div>
 
-          <div id="move-list" class="move-list">
-            <div class="empty-moves">
-              Make the opening move to begin.<br />
-              <span>Tap any move here to revisit an earlier turn.</span>
+          <!-- Moves Tab Body -->
+          <div id="moves-pane" class="tab-pane">
+            <div id="move-list" class="move-list">
+              <div class="empty-moves">
+                Make the opening move to begin.<br />
+                <span>Tap any move here to revisit an earlier turn.</span>
+              </div>
             </div>
+          </div>
+
+          <!-- Chat Tab Body -->
+          <div id="chat-pane" class="tab-pane hidden">
+            <div id="chat-messages" class="chat-messages">
+              <div class="empty-chat">
+                No messages yet.<br />
+                <span>Say hello or talk a little friendly trash.</span>
+              </div>
+            </div>
+            <form id="chat-form" class="chat-form" autocomplete="off">
+              <input
+                id="chat-input"
+                type="text"
+                class="chat-input"
+                placeholder="Write a message…"
+                maxlength="300"
+                aria-label="Chat message"
+              />
+              <button id="chat-send-btn" type="submit" class="chat-send-btn" aria-label="Send message" title="Send">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+            </form>
           </div>
         </div>
 
-        <!-- Match Controls Card (Strictly Aligned 2-Column Grid) -->
+        <!-- Match Controls Card (Cleanly Aligned Grid) -->
         <div class="card actions-card">
           <div class="action-grid">
             <button id="flip-btn" class="btn-secondary">
@@ -228,16 +275,10 @@
 
           <div class="actions-divider"></div>
 
-          <div class="bottom-actions">
-            <button id="new-game-btn" class="btn-primary">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              <span>New Game</span>
-            </button>
-            <button id="copy-pgn-btn" class="btn-ghost">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span>Copy PGN</span>
-            </button>
-          </div>
+          <button id="new-game-btn" class="btn-primary full-width new-game-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>New Game</span>
+          </button>
         </div>
       </aside>
     </main>
