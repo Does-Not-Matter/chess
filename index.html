@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9.2.1/assets/chessground.base.css" />
 
   <!-- Versioned local styles (bump ?v= on updates to bypass browser cache) -->
-  <link rel="stylesheet" href="./pieces.css?v=4" />
+  <link rel="stylesheet" href="./pieces.css?v=5" />
   <link rel="stylesheet" href="./style.css?v=2" />
 </head>
 <body data-theme="wood" data-pieces="maestro">
@@ -49,6 +49,19 @@
           <button class="seat-btn" data-seat="both" title="Move both sides locally">
             <span>Sandbox</span>
           </button>
+        </div>
+
+        <!-- Theme Selector -->
+        <div class="select-wrap">
+          <select id="theme-select" class="select-input" aria-label="Site and board theme">
+            <option value="wood">Classic Wood</option>
+            <option value="matcha">Matcha</option>
+            <option value="rosewood">Rosewood</option>
+            <option value="porcelain">Porcelain</option>
+          </select>
+          <svg class="select-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
         </div>
 
         <!-- Piece Style Selector -->
@@ -347,6 +360,6 @@
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- Versioned main application module -->
-  <script type="module" src="./app.js?v=4"></script>
+  <script type="module" src="./app.js?v=5"></script>
 </body>
 </html>
