@@ -22,7 +22,7 @@ const GAME_PATH = "games/main";
 const HISTORY_PATH = "games/history";
 
 const VALID_THEMES = ["wood", "matcha", "rosewood", "porcelain"];
-const VALID_PIECES = ["maestro", "tatiana", "staunty", "merida", "california"];
+const VALID_PIECES = ["maestro", "tatiana", "staunty"];
 const VALID_TCS = ["0|0", "180|2", "300|0", "600|0", "600|5", "900|10"];
 
 const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9 };
