@@ -439,14 +439,22 @@ body {
 }
 
 .captured-list {
-  font-size: 0.88rem;
-  line-height: 1.15;
-  min-height: 15px;
-  letter-spacing: -1px;
-  color: var(--muted);
-  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  min-height: 18px;
+  margin-top: 2px;
   overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+.mini-piece {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-right: -3px;
+}
+
+.mini-piece:last-child {
+  margin-right: 0;
 }
 
 .clock {
