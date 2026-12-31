@@ -1044,21 +1044,25 @@ dom.seatBtns.forEach((btn) => {
 const rawTheme = localStorage.getItem("chess_theme");
 const savedTheme = VALID_THEMES.includes(rawTheme) ? rawTheme : "wood";
 document.body.dataset.theme = savedTheme;
-dom.themeSelect.value = savedTheme;
-dom.themeSelect.addEventListener("change", (e) => {
-  document.body.dataset.theme = e.target.value;
-  localStorage.setItem("chess_theme", e.target.value);
-});
+if (dom.themeSelect) {
+  dom.themeSelect.value = savedTheme;
+  dom.themeSelect.addEventListener("change", (e) => {
+    document.body.dataset.theme = e.target.value;
+    localStorage.setItem("chess_theme", e.target.value);
+  });
+}
 
 // Piece style switcher (saved in localStorage)
 const rawPieces = localStorage.getItem("chess_pieces");
 const savedPieces = VALID_PIECES.includes(rawPieces) ? rawPieces : "maestro";
 document.body.dataset.pieces = savedPieces;
-dom.pieceSelect.value = savedPieces;
-dom.pieceSelect.addEventListener("change", (e) => {
-  document.body.dataset.pieces = e.target.value;
-  localStorage.setItem("chess_pieces", e.target.value);
-});
+if (dom.pieceSelect) {
+  dom.pieceSelect.value = savedPieces;
+  dom.pieceSelect.addEventListener("change", (e) => {
+    document.body.dataset.pieces = e.target.value;
+    localStorage.setItem("chess_pieces", e.target.value);
+  });
+}
 
 // Sound toggle
 updateSoundIcon();
