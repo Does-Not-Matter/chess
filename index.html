@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chess for Two</title>
+  <title>chess4two</title>
 
   <!-- Classic & cute typography: Dancing Script (title), Nunito (UI), Lora (clocks & notation) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:wght@500;600;700&family=Nunito:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Chessground base layout & classic cburnett SVG pieces -->
+  <!-- Chessground base layout -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9.2.1/assets/chessground.base.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9.2.1/assets/chessground.cburnett.css" />
 
-  <!-- Custom styles & full-site themes -->
+  <!-- Custom classic-cute Staunton pieces + full-site themes -->
+  <link rel="stylesheet" href="./pieces.css" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body data-theme="wood">
@@ -29,7 +29,7 @@
             <path d="M8.5 14c.5-2.8 2.3-4.3 2.3-6.7 0-1.7-1-2.8-2.3-2.8 1.5-1 4.4-1.2 6.3.4 1.7 1.4 1.9 3.8 1 6.2-.5 1.3-.9 2-.9 2.9" />
           </svg>
         </div>
-        <h1 class="site-title">Chess for Two</h1>
+        <h1 class="site-title">chess4two</h1>
         <span id="mode-badge" class="mode-pill">Connecting…</span>
       </div>
 
