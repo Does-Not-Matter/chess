@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
   <title>chess4two</title>
 
   <!-- Classic & cute typography: Dancing Script (title), Nunito (UI), Lora (clocks & notation) -->
@@ -13,9 +15,9 @@
   <!-- Chessground base layout -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9.2.1/assets/chessground.base.css" />
 
-  <!-- Custom classic-cute Staunton pieces + full-site themes -->
-  <link rel="stylesheet" href="./pieces.css" />
-  <link rel="stylesheet" href="./style.css" />
+  <!-- Versioned local styles (bump ?v= on updates to bypass browser cache) -->
+  <link rel="stylesheet" href="./pieces.css?v=2" />
+  <link rel="stylesheet" href="./style.css?v=2" />
 </head>
 <body data-theme="wood">
   <div class="app-shell">
@@ -343,7 +345,7 @@
   <!-- Floating Toast Container -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <!-- Main application module -->
-  <script type="module" src="./app.js"></script>
+  <!-- Versioned main application module -->
+  <script type="module" src="./app.js?v=2"></script>
 </body>
 </html>
